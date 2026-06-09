@@ -9,10 +9,17 @@
 <body>
   <main class="page-container">
     <header class="hero">
-      <div>
+      <div class="hero-copy">
         <p class="eyebrow">Hi, I'm</p>
         <h1>Athul Bijo</h1>
         <p class="subtitle">Student | Computer Engineering, 2nd year</p>
+      </div>
+      <div class="hero-photo-wrap">
+        <img
+          class="hero-photo"
+          src="file:///C:/Users/athul/Downloads/WhatsApp%20Image%202026-06-09%20at%2011.40.05.jpeg"
+          alt="Athul Bijo portrait"
+        />
       </div>
     </header>
 
@@ -21,6 +28,15 @@
       <p>
         I am a second-year computer engineering student at Toc H Institute, Kochi.
         I live in Muvattupuzha, Ernakulam, and I enjoy learning programming and building simple solutions.
+      </p>
+    </section>
+
+    <section class="section card">
+      <h2>Education</h2>
+      <p>
+        I completed my 10th and 12th grade at Marsthepan HSS School, Muvattupuzha. Currently, I am pursuing a
+        B.Tech degree in Computer Science and Engineering at Toc H Institute of Science and Technology in Ernakulam,
+        and I am presently in my second year.
       </p>
     </section>
 
@@ -36,11 +52,35 @@
       <h2>Contact</h2>
       <p>Email: <a href="mailto:athulbijo1412@gmail.com">athulbijo1412@gmail.com</a></p>
       <p>Location: Muvattupuzha, Ernakulam</p>
+      <p>LinkedIn: <a href="https://linkedin.com/in/athul-bijo-05a7b537a" target="_blank" rel="noopener noreferrer">linkedin.com/in/athul-bijo-05a7b537a</a></p>
+    </section>
+
+    <section class="section card projects-card">
+      <h2>Projects</h2>
+      <button class="projects-button" type="button" aria-expanded="false">
+        <span class="projects-button-label">Projects</span>
+        <span class="projects-button-fracture" aria-hidden="true"></span>
+      </button>
+      <div class="project-paper" aria-live="polite" hidden>
+        <p>No projects yet</p>
+      </div>
     </section>
 
     <footer class="footer">
       <p>Minimal portfolio website created for Athul Bijo.</p>
     </footer>
   </main>
+
+  <script>
+    const projectsButton = document.querySelector('.projects-button');
+    const projectPaper = document.querySelector('.project-paper');
+
+    projectsButton.addEventListener('click', () => {
+      const isOpen = projectsButton.classList.toggle('is-broken');
+      projectsButton.setAttribute('aria-expanded', String(isOpen));
+      projectPaper.hidden = !isOpen;
+      projectPaper.classList.toggle('is-visible', isOpen);
+    });
+  </script>
 </body>
 </html>
